@@ -92,7 +92,7 @@ ExcelHelper.ExportExcelToStream(
     list:         products,
     isXlsx:       true,
     isShowTitle:  true,
-    titleRGB:     new byte[] { 26, 140, 155 },   // 大标题背景色，默认 {26,140,155}
+    titleRGB:     new byte[] { 68, 114, 196 },   // 大标题背景色，默认 {26,140,155}
     outputStream: fs);
 ```
 
@@ -329,7 +329,7 @@ byte[] template = ExcelHelper.GenerateImportTemplate<ProductDto>(
     sheetName:    "产品导入",          // 可空；为空时使用"类型名 + 导入模板"
     isXlsx:       true,
     isShowTitle:  false,                // 导入模板通常不需要大标题
-    titleRGB:     new byte[] { 26, 140, 155 });
+    titleRGB:     new byte[] { 68, 114, 196 });
 
 // 写入到响应流（Web 下载）
 using var fs = File.Create("产品导入模板.xlsx");
@@ -391,7 +391,7 @@ public async Task Export()
         list:              products,
         downloadFileName:  "产品列表.xlsx",
         isShowTitle:       true,
-        titleRGB:          new byte[] { 26, 140, 155 });
+        titleRGB:          new byte[] { 68, 114, 196 });
 }
 ```
 

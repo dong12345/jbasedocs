@@ -20,6 +20,7 @@
 | [验证模块](6-验证模块) | `JBaseLibrary.Validate` | `ValidateContext` 链式验证器、`ValidateHelper` 通用校验 |
 | [拼音模块](7-拼音模块) | `JBaseLibrary.NPinyin` | 汉字 ↔ 拼音 |
 | [Excel模块](8-Excel模块) | `JBaseLibrary.Excel` | `ExcelHelper` 导入/导出/模板生成，支持动态列与图片 |
+| [Csv模块](9-Csv模块) | `JBaseLibrary.Csv` | `CsvHelper` 导出 CSV，复用 `[ExcelHeader]` 表头注解 |
 
 ## NuGet 安装
 
@@ -227,6 +228,16 @@ var bytes = ExcelHelper.ExportExcel("学生信息", headers, students);
 var students = ExcelHelper.ReadExcel<Student>("path.xlsx", 0, 1);
 ```
 
+### Csv 操作
+
+```csharp
+using JBaseLibrary.Csv;
+
+// 复用 [ExcelHeader] 表头注解，无需额外声明列映射
+byte[] bytes = CsvHelper.ExportCsv(students);
+CsvHelper.ExportCsvToFile("students.csv", students);
+```
+
 ### 二维码生成
 
 ```csharp
@@ -276,6 +287,7 @@ Guid id = GuidHelper.Next();
 - [验证模块](6-验证模块)
 - [拼音模块](7-拼音模块)
 - [Excel模块](8-Excel模块)
+- [Csv模块](9-Csv模块)
 
 ## 版本信息
 
